@@ -1,0 +1,134 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2taf2r4c75uy"]
+
+[ext_resource type="Texture2D" uid="uid://fgga6j35glq1" path="res://assets/art/ui/main_cover.png" id="1_cover"]
+[ext_resource type="Texture2D" uid="uid://ghd1idmtyjt2" path="res://assets/art/ui/title_liukanshan.png" id="2_title"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start_button"]
+content_margin_left = 34.0
+content_margin_top = 13.0
+content_margin_right = 34.0
+content_margin_bottom = 13.0
+bg_color = Color(1, 0.855, 0.42, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.343, 0.469, 0.208, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.37, 0.28, 0.13, 0.28)
+shadow_size = 8
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start_button_hover"]
+content_margin_left = 34.0
+content_margin_top = 13.0
+content_margin_right = 34.0
+content_margin_bottom = 13.0
+bg_color = Color(1, 0.92, 0.55, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.295, 0.533, 0.216, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.37, 0.28, 0.13, 0.32)
+shadow_size = 10
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start_button_pressed"]
+content_margin_left = 34.0
+content_margin_top = 15.0
+content_margin_right = 34.0
+content_margin_bottom = 11.0
+bg_color = Color(0.95, 0.765, 0.315, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.343, 0.469, 0.208, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.37, 0.28, 0.13, 0.18)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[node name="StartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cover")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.95, 0.82, 0.22)
+
+[node name="MenuRoot" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -165.0
+offset_right = 280.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Title" type="TextureRect" parent="MenuRoot"]
+custom_minimum_size = Vector2(560, 165)
+layout_mode = 2
+texture = ExtResource("2_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartButton" type="Button" parent="MenuRoot"]
+custom_minimum_size = Vector2(300, 76)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19, 0.25, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.33, 0.13, 1)
+theme_override_colors/font_pressed_color = Color(0.23, 0.18, 0.08, 1)
+theme_override_colors/font_focus_color = Color(0.19, 0.25, 0.12, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.23, 0.18, 0.08, 1)
+theme_override_colors/font_outline_color = Color(1, 0.98, 0.83, 0.92)
+theme_override_colors/font_shadow_color = Color(1, 0.98, 0.83, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_start_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_start_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_start_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_start_button_hover")
+size_flags_horizontal = 4
+text = "出发冒险!"

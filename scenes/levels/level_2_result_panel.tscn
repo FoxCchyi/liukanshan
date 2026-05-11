@@ -1,0 +1,306 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/ui/level_2_result_panel_fullscreen.png" id="1_result_panel"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/back_button.png" id="2_back"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reward"]
+bg_color = Color(1, 0.93, 0.72, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.48, 0.28, 0.1, 0.36)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.24, 0.12, 0.03, 0.14)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_comments"]
+bg_color = Color(1, 0.97, 0.84, 0.62)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.44, 0.25, 0.08, 0.28)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ResultPanel" type="Control"]
+custom_minimum_size = Vector2(1280, 720)
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_result_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 324.0
+offset_top = 86.0
+offset_right = 956.0
+offset_bottom = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.26, 0.12, 0.04, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.95, 0.78, 0.95)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 42
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 276.0
+offset_top = 164.0
+offset_right = 1004.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.26, 0.16, 0.08, 1)
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 2
+autowrap_mode = 3
+
+[node name="RewardsRow" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 328.0
+offset_top = 292.0
+offset_right = 952.0
+offset_bottom = 374.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ApprovalsBox" type="PanelContainer" parent="RewardsRow"]
+custom_minimum_size = Vector2(300, 82)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_reward")
+
+[node name="Box" type="VBoxContainer" parent="RewardsRow/ApprovalsBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="CaptionLabel" type="Label" parent="RewardsRow/ApprovalsBox/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.25, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+text = "获得赞同"
+horizontal_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="RewardsRow/ApprovalsBox/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.26, 0.12, 0.04, 1)
+theme_override_font_sizes/font_size = 30
+text = "0 赞同"
+horizontal_alignment = 1
+
+[node name="FavoritesBox" type="PanelContainer" parent="RewardsRow"]
+custom_minimum_size = Vector2(300, 82)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_reward")
+
+[node name="Box" type="VBoxContainer" parent="RewardsRow/FavoritesBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="CaptionLabel" type="Label" parent="RewardsRow/FavoritesBox/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.25, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+text = "获得收藏"
+horizontal_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="RewardsRow/FavoritesBox/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.26, 0.12, 0.04, 1)
+theme_override_font_sizes/font_size = 30
+text = "0 收藏"
+horizontal_alignment = 1
+
+[node name="CommentsPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 332.0
+offset_top = 398.0
+offset_right = 948.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_comments")
+
+[node name="CommentsBox" type="VBoxContainer" parent="CommentsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="CaptionLabel" type="Label" parent="CommentsPanel/CommentsBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.25, 0.08, 1)
+theme_override_font_sizes/font_size = 18
+text = "评论"
+horizontal_alignment = 1
+
+[node name="CommentsLabel" type="Label" parent="CommentsPanel/CommentsBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_constants/line_spacing = 5
+theme_override_font_sizes/font_size = 21
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MetricGrid" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 334.0
+offset_top = 586.0
+offset_right = 988.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="PersonaBox" type="VBoxContainer" parent="MetricGrid"]
+custom_minimum_size = Vector2(150, 62)
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CaptionLabel" type="Label" parent="MetricGrid/PersonaBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39, 0.22, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+horizontal_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="MetricGrid/PersonaBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.1, 0.03, 1)
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CredibilityBox" type="VBoxContainer" parent="MetricGrid"]
+custom_minimum_size = Vector2(150, 62)
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CaptionLabel" type="Label" parent="MetricGrid/CredibilityBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39, 0.22, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+horizontal_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="MetricGrid/CredibilityBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.1, 0.03, 1)
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RiskBox" type="VBoxContainer" parent="MetricGrid"]
+custom_minimum_size = Vector2(150, 62)
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CaptionLabel" type="Label" parent="MetricGrid/RiskBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39, 0.22, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+horizontal_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="MetricGrid/RiskBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.1, 0.03, 1)
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FameBox" type="VBoxContainer" parent="MetricGrid"]
+custom_minimum_size = Vector2(150, 62)
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CaptionLabel" type="Label" parent="MetricGrid/FameBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39, 0.22, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+horizontal_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="MetricGrid/FameBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.1, 0.03, 1)
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="."]
+custom_minimum_size = Vector2(70, 62)
+layout_mode = 1
+anchors_preset = 0
+offset_left = 1138.0
+offset_top = 42.0
+offset_right = 1208.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.28, 0.16, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.55, 0.23, 0.08, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.1, 0.04, 1)
+theme_override_colors/font_focus_color = Color(0.28, 0.16, 0.07, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.34, 0.26, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
+text = ""
+icon = ExtResource("2_back")
+expand_icon = true

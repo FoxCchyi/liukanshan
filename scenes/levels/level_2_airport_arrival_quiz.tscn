@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://d0x2iyfhb5s12"]
+
+[ext_resource type="Script" uid="uid://crkw84ek08ekv" path="res://scenes/level_host/level_host.gd" id="1_host"]
+[ext_resource type="PackedScene" uid="uid://biflhh0h5fa7x" path="res://scenes/modes/airport_arrival_quiz/airport_arrival_quiz_mode.tscn" id="2_mode"]
+[ext_resource type="Texture2D" uid="uid://dit3i7ea7tw28" path="res://assets/art/ui/back_button.png" id="3_back"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_2_result_panel.tscn" id="4_result_panel"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
+
+[node name="Level2AirportArrivalQuiz" type="Node" unique_id=322586251]
+script = ExtResource("1_host")
+level_id = "airport_arrival_quiz"
+
+[node name="Mode" parent="." unique_id=174591929 instance=ExtResource("2_mode")]
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=855460286]
+layer = 10
+
+[node name="HUD" type="HBoxContainer" parent="HUDLayer" unique_id=240406088]
+custom_minimum_size = Vector2(0, 42)
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="HUDLayer/HUD" unique_id=2025441643]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "第二关: 人在美国，刚下飞机"
+
+[node name="LivesContainer" type="HBoxContainer" parent="HUDLayer/HUD" unique_id=283750443]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BackButton" type="Button" parent="HUDLayer/HUD" unique_id=1828760698]
+custom_minimum_size = Vector2(96, 46)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
+icon = ExtResource("3_back")
+expand_icon = true
+
+[node name="ResultPanel" parent="HUDLayer" instance=ExtResource("4_result_panel")]
+visible = false

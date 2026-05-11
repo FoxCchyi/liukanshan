@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b4whkmiwhh202"]
+
+[ext_resource type="Texture2D" uid="uid://ddwgnvofnibdi" path="res://assets/art/backgrounds/cooking_level/blend.png" id="1_bg"]
+
+[node name="BlendStep" type="Node2D" unique_id=1575786755]
+
+[node name="StepLabel" type="Label" parent="." unique_id=170967376]
+z_index = 10
+offset_left = 86.0
+offset_top = 92.0
+offset_right = 1190.0
+offset_bottom = 142.0
+theme_override_colors/font_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_font_sizes/font_size = 34
+text = "第 5 步：日一声打成糊糊"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="." unique_id=163140002]
+z_index = 10
+offset_left = 160.0
+offset_top = 146.0
+offset_right = 1120.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(0.22, 0.15, 0.09, 1)
+theme_override_font_sizes/font_size = 24
+text = "点击破壁机开关"
+horizontal_alignment = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=956907838]
+scale = Vector2(0.76555, 0.765143)
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="ClickTarget" type="ColorRect" parent="." unique_id=844624633]
+offset_left = 561.0
+offset_top = 497.0
+offset_right = 721.0
+offset_bottom = 617.0
+mouse_filter = 2
+color = Color(1, 0.8784314, 0.18039216, 0.47058824)

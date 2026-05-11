@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://biflhh0h5fa7x"]
+
+[ext_resource type="Script" uid="uid://dvxg5goadjyr7" path="res://scenes/modes/airport_arrival_quiz/airport_arrival_quiz_mode.gd" id="1_quiz"]
+[ext_resource type="Texture2D" uid="uid://b8c3j0j6vldmk" path="res://assets/art/backgrounds/airport_arrival_quiz.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://c46xx8wjowp31" path="res://assets/art/ui/option_button_normal.png" id="3_option_button"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_option_button"]
+texture = ExtResource("3_option_button")
+texture_margin_left = 24.0
+texture_margin_top = 18.0
+texture_margin_right = 24.0
+texture_margin_bottom = 18.0
+
+[node name="AirportArrivalQuizMode" type="Node2D" unique_id=506844655]
+script = ExtResource("1_quiz")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=304929172]
+scale = Vector2(0.76555, 0.765143)
+texture = ExtResource("2_background")
+centered = false
+
+[node name="Shade" type="ColorRect" parent="." unique_id=169848271]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(1, 0.96, 0.82, 0.32)
+
+[node name="QuestionPanel" type="PanelContainer" parent="." unique_id=1552373484]
+offset_left = 68.0
+offset_top = 118.0
+offset_right = 1212.0
+offset_bottom = 616.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_transparent")
+
+[node name="Margin" type="MarginContainer" parent="QuestionPanel" unique_id=330393325]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 28
+
+[node name="Box" type="VBoxContainer" parent="QuestionPanel/Margin" unique_id=7090675]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressLabel" type="Label" parent="QuestionPanel/Margin/Box" unique_id=801065051]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.13, 0.09, 1)
+theme_override_font_sizes/font_size = 24
+text = "第 0 / 0 题"
+
+[node name="QuestionLabel" type="Label" parent="QuestionPanel/Margin/Box" unique_id=1265208336]
+custom_minimum_size = Vector2(1076, 92)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.07, 1)
+theme_override_font_sizes/font_size = 34
+text = "题目"
+autowrap_mode = 2
+
+[node name="OptionsGrid" type="GridContainer" parent="QuestionPanel/Margin/Box" unique_id=1547093621]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="OptionA" type="Button" parent="QuestionPanel/Margin/Box/OptionsGrid" unique_id=154599238]
+custom_minimum_size = Vector2(530, 82)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.24, 0.24, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/hover = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/focus = SubResource("StyleBoxTexture_option_button")
+text = "A. 选项"
+alignment = 0
+text_overrun_behavior = 2
+autowrap_mode = 2
+
+[node name="OptionB" type="Button" parent="QuestionPanel/Margin/Box/OptionsGrid" unique_id=1453653251]
+custom_minimum_size = Vector2(530, 82)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.24, 0.24, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/hover = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/focus = SubResource("StyleBoxTexture_option_button")
+text = "B. 选项"
+alignment = 0
+text_overrun_behavior = 2
+autowrap_mode = 2
+
+[node name="OptionC" type="Button" parent="QuestionPanel/Margin/Box/OptionsGrid" unique_id=268237657]
+custom_minimum_size = Vector2(530, 82)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.24, 0.24, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/hover = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/focus = SubResource("StyleBoxTexture_option_button")
+text = "C. 选项"
+alignment = 0
+text_overrun_behavior = 2
+autowrap_mode = 2
+
+[node name="OptionD" type="Button" parent="QuestionPanel/Margin/Box/OptionsGrid" unique_id=1691117568]
+custom_minimum_size = Vector2(530, 82)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.24, 0.24, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/hover = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_option_button")
+theme_override_styles/focus = SubResource("StyleBoxTexture_option_button")
+text = "D. 选项"
+alignment = 0
+text_overrun_behavior = 2
+autowrap_mode = 2

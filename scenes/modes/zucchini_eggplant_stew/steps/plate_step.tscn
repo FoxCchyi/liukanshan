@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bvy6umrboepmy"]
+
+[ext_resource type="Texture2D" uid="uid://b8xtted154hm5" path="res://assets/art/backgrounds/cooking_level/result.png" id="1_bg"]
+[ext_resource type="FontFile" uid="uid://bipb8bdp7dyvk" path="res://assets/fonts/NotoSansCJKsc-Black.otf" id="2_font"]
+
+[node name="ResultStep" type="Node2D" unique_id=1150631189]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1792237536]
+scale = Vector2(0.76555, 0.765143)
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="QuestionLabel" type="Label" parent="." unique_id=558871010]
+z_index = 10
+offset_left = 10.0
+offset_top = 548.0
+offset_right = 818.0
+offset_bottom = 669.0
+theme_override_colors/font_color = Color(0.18, 0.11, 0.06, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.96, 0.8, 0.86)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 40
+text = "我的孩子不吃我做的饭，
+怎么办？"
+vertical_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="." unique_id=708764226]
+z_index = 10
+offset_left = 234.0
+offset_top = 86.0
+offset_right = 1042.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.18, 0.11, 0.06, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.96, 0.8, 0.86)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 40
+text = "恭喜你完成了「西葫芦炖茄子」"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://c38ohcncm1arl"]
+
+[ext_resource type="Script" uid="uid://xh5hojgyn7r4" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/main/start_menu.tscn" id="2_start_menu"]
+[ext_resource type="PackedScene" path="res://scenes/main/level_select_menu.tscn" id="3_level_select_menu"]
+
+[node name="Main" type="Control" unique_id=15258842]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="StartMenu" parent="." instance=ExtResource("2_start_menu")]
+layout_mode = 1
+
+[node name="LevelSelectMenu" parent="." instance=ExtResource("3_level_select_menu")]
+visible = false
+layout_mode = 1

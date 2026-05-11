@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkv0ouru77stx"]
+
+[ext_resource type="Script" path="res://scenes/modes/zucchini_eggplant_stew/zucchini_eggplant_stew_mode.gd" id="1_mode"]
+
+[node name="ZucchiniEggplantStewMode" type="Node2D"]
+script = ExtResource("1_mode")

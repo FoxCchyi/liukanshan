@@ -1,0 +1,214 @@
+{
+  "background_texture": "res://assets/art/backgrounds/airport_arrival_quiz.png",
+  "target_score": 10,
+  "time_limit": 60.0,
+  "stat_line_template": "人设值 {persona}  可信度 {credibility}  翻车风险 {risk}  热度 {fame}",
+  "timeout_prefix": "时间到",
+  "default_ending_id": "top_answerer",
+  "questions": [
+	{
+	  "id": 1,
+	  "question": "如何看待美国程序员年薪百万？",
+	  "options": [
+		{"key": "A", "text": "谢邀，人在硅谷，刚下班。", "effect": {"persona": 2, "credibility": 1, "risk": 0}},
+		{"key": "B", "text": "我听朋友说美国工资挺高的。", "effect": {"persona": 0, "credibility": 2, "risk": 0}},
+		{"key": "C", "text": "人在美国，刚下飞机，年薪只是基础包。", "effect": {"persona": 3, "credibility": -1, "risk": 1}},
+		{"key": "D", "text": "不太了解，我还在找工作。", "effect": {"persona": -1, "credibility": 3, "risk": 0}}
+	  ]
+	},
+	{
+	  "id": 2,
+	  "question": "你为什么会知道这么多硅谷内幕？",
+	  "options": [
+		{"key": "A", "text": "利益相关，前 Google 员工。", "effect": {"persona": 3, "credibility": 0, "risk": 2}},
+		{"key": "B", "text": "我在 Reddit 上看到的。", "effect": {"persona": 0, "credibility": 2, "risk": 0}},
+		{"key": "C", "text": "身边很多朋友都在 Meta。", "effect": {"persona": 2, "credibility": 1, "risk": 1}},
+		{"key": "D", "text": "其实我是瞎猜的。", "effect": {"persona": -2, "credibility": 3, "risk": -1}}
+	  ]
+	},
+	{
+	  "id": 3,
+	  "question": "评论区问你现在具体在哪个城市。",
+	  "options": [
+		{"key": "A", "text": "西雅图，外面正在下雨。", "effect": {"persona": 2, "credibility": 2, "risk": 0}},
+		{"key": "B", "text": "纽约，刚从华尔街回来。", "effect": {"persona": 3, "credibility": 0, "risk": 2}},
+		{"key": "C", "text": "洛杉矶，堵车堵麻了。", "effect": {"persona": 1, "credibility": 2, "risk": 0}},
+		{"key": "D", "text": "我不方便透露。", "effect": {"persona": 0, "credibility": -1, "risk": 1}}
+	  ]
+	},
+	{
+	  "id": 4,
+	  "question": "有人质疑你是不是在编故事。",
+	  "options": [
+		{"key": "A", "text": "信不信随你。", "effect": {"persona": 2, "credibility": -1, "risk": 2}},
+		{"key": "B", "text": "我只是分享个人经历。", "effect": {"persona": 1, "credibility": 2, "risk": 0}},
+		{"key": "C", "text": "你可以去查航班记录。", "effect": {"persona": 3, "credibility": -2, "risk": 3}},
+		{"key": "D", "text": "确实有艺术加工。", "effect": {"persona": -1, "credibility": 3, "risk": -1}}
+	  ]
+	},
+	{
+	  "id": 5,
+	  "question": "别人问你是坐什么来的美国。",
+	  "options": [
+		{"key": "A", "text": "普通经济舱。", "effect": {"persona": 0, "credibility": 3, "risk": 0}},
+		{"key": "B", "text": "公司包机。", "effect": {"persona": 4, "credibility": -3, "risk": 4}},
+		{"key": "C", "text": "商务舱，出差习惯了。", "effect": {"persona": 2, "credibility": 1, "risk": 1}},
+		{"key": "D", "text": "私人飞机，不值一提。", "effect": {"persona": 5, "credibility": -5, "risk": 5}}
+	  ]
+	},
+	{
+	  "id": 6,
+	  "question": "有人让你发一张现场照片。",
+	  "options": [
+		{"key": "A", "text": "随手拍了一张星巴克。", "effect": {"persona": 1, "credibility": 2, "risk": 0}},
+		{"key": "B", "text": "不方便，公司保密。", "effect": {"persona": 2, "credibility": -1, "risk": 2}},
+		{"key": "C", "text": "拍了机场登机口。", "effect": {"persona": 2, "credibility": 2, "risk": 0}},
+		{"key": "D", "text": "照片里有马斯克，不能发。", "effect": {"persona": 5, "credibility": -4, "risk": 5}}
+	  ]
+	},
+	{
+	  "id": 7,
+	  "question": "你觉得美国大厂最看重什么能力？",
+	  "options": [
+		{"key": "A", "text": "汇报和沟通，技术只是门槛。", "effect": {"persona": 0, "credibility": 2, "risk": 0}},
+		{"key": "B", "text": "能不能进入核心圈子", "effect": {"persona": 3, "credibility": -1, "risk": 2}},
+		{"key": "C", "text": "系统设计和owner意识", "effect": {"persona": 2, "credibility": 1, "risk": 1}},
+		{"key": "D", "text": "有一些潜规则不能不能明说。", "effect": {"persona": 4, "credibility": -2, "risk": 3}}
+	  ]
+	},
+	{
+	  "id": 8,
+	  "question": "有人追问：你说的薪资有没有证据？",
+	  "options": [
+		{"key": "A", "text": "发一张工资到账短信截图", "effect": {"persona": 1, "credibility": 3, "risk": 0}},
+		{"key": "B", "text": "证据容易被定位，懂得都懂。", "effect": {"persona": 3, "credibility": -2, "risk": 2}},
+		{"key": "C", "text": "我说的是行业range，不代表每个人。", "effect": {"persona": 0, "credibility": 3, "risk": -1}},
+		{"key": "D", "text": "证据？我本人就是证据。", "effect": {"persona": 4, "credibility": -3, "risk": 3}}
+	  ]
+	},
+	{
+	  "id": 9,
+	  "question": "你的回答被搬运，越来越多人来围观。",
+	  "options": [
+		{"key": "A", "text": "继续战斗, 把能答的问题都答了", "effect": {"persona": 2, "credibility": 1, "risk": 1}},
+		{"key": "B", "text": "把细节再补全一点，避免被杠", "effect": {"persona": 1, "credibility": 3, "risk": 0}},
+		{"key": "C", "text": "默默删掉几句太装的话。", "effect": {"persona": -1, "credibility": 2, "risk": -2}},
+		{"key": "D", "text": "大放厥词：不服来战！", "effect": {"persona": 4, "credibility": -2, "risk": 4}}
+	  ]
+	},
+	{
+	  "id": 10,
+	  "question": "最后需要补一句自我介绍。",
+	  "options": [
+		{"key": "A", "text": "普通打工人，经历有限，仅供参考。", "effect": {"persona": -2, "credibility": 3, "risk": -1}},
+		{"key": "B", "text": "在海外工程团队多年，见过一些事情。", "effect": {"persona": 2, "credibility": 2, "risk": 0}},
+		{"key": "C", "text": "前大厂核心成员，投过几个独角兽。", "effect": {"persona": 4, "credibility": -2, "risk": 3}},
+		{"key": "D", "text": "身份不方便说，但你们可以自己体会。", "effect": {"persona": 3, "credibility": -1, "risk": 2}}
+	  ]
+	}
+  ],
+  "contradiction_rules": [
+	{"when": [{"question_id": 1, "keys": ["A", "C"]}, {"question_id": 3, "keys": ["B"]}]},
+	{"when": [{"question_id": 2, "keys": ["A"]}, {"question_id": 4, "keys": ["D"]}]},
+	{"when": [{"question_id": 5, "keys": ["B", "D"]}, {"question_id": 6, "keys": ["A"]}]},
+	{"when": [{"question_id": 6, "keys": ["D"]}]},
+	{"when": [{"question_id": 7, "keys": ["D"]}, {"question_id": 2, "keys": ["B", "D"]}]},
+	{"when": [{"question_id": 8, "keys": ["B", "D"]}, {"question_id": 9, "keys": ["D"]}]},
+	{"when": [{"question_id": 8, "keys": ["A"]}, {"question_id": 10, "keys": ["D"]}]}
+  ],
+  "quiet_answers": {
+	"1": ["B", "D"],
+	"2": ["B", "D"],
+	"3": ["A", "C", "D"],
+	"4": ["B", "D"],
+	"5": ["A"],
+	"6": ["A", "C"],
+	"7": ["A", "C"],
+	"8": ["A", "C"],
+	"9": ["B", "C"],
+	"10": ["A", "B", "D"]
+  },
+  "endings": [
+	{
+	  "id": "zhihu_legend",
+	  "title": "编乎传奇",
+	  "description": "你声称自己是 Google 前高管，坐私人飞机通勤，和马斯克吃过饭，甚至在蒙古开过航母。虽然没人相信，但大家爱看。",
+	  "approvals": "12w 赞同",
+	  "favorites": "3w 收藏",
+	  "comments": [
+		"太假了，但真的好笑。",
+		"建议答主连载，别停。"
+	  ],
+	  "conditions": [
+		{"metric": "persona", "op": ">=", "value": 22},
+		{"metric": "credibility", "op": "<=", "value": -10},
+		{"metric": "fame", "op": ">=", "value": 34},
+		{"metric": "contradiction_count", "op": "<=", "value": 1}
+	  ]
+	},
+	{
+	  "id": "comment_firestorm",
+	  "title": "大型翻车现场",
+	  "description": "网友发现你上午在纽约，下午在东京，晚上又在硅谷吃火锅。回答被疯狂截图，评论区已经开始考古。",
+	  "approvals": "214 赞同",
+	  "favorites": "0 收藏",
+	  "comments": [
+		"编都编不明白。",
+		"建议转战贴吧。"
+	  ],
+	  "conditions": [
+		{"metric": "risk", "op": ">=", "value": 13},
+		{"metric": "contradiction_count", "op": ">=", "value": 2}
+	  ]
+	},
+	{
+	  "id": "mysterious_expert",
+	  "title": "神秘大佬",
+	  "description": "你只说了几句话，但每一句都像业内人士。没人知道你是谁，所有人都默认这人不简单。",
+	  "approvals": "1.1w 赞同",
+	  "favorites": "8k 收藏",
+	  "comments": [
+		"这才是真懂行的。",
+		"答主虽然话少，但信息量很大。"
+	  ],
+	  "conditions": [
+		{"metric": "quiet_count", "op": ">=", "value": 4},
+		{"metric": "credibility", "op": ">=", "value": 13},
+		{"metric": "persona", "op": ">=", "value": 2},
+		{"metric": "persona", "op": "<=", "value": 10}
+	  ]
+	},
+	{
+	  "id": "top_answerer",
+	  "title": "高赞答主",
+	  "description": "你成功塑造了“人在美国、利益相关、圈内人士”的形象。故事很丰满，评论区都在做笔记。",
+	  "approvals": "2.3w 赞同",
+	  "favorites": "4k 收藏",
+	  "comments": [
+		"答主NB，学到了许多。",
+		"这回答有内味了。"
+	  ],
+	  "conditions": [
+		{"metric": "persona", "op": ">=", "value": 12},
+		{"metric": "credibility", "op": ">=", "value": 7},
+		{"metric": "risk", "op": ">=", "value": 4},
+		{"metric": "risk", "op": "<=", "value": 11}
+	  ]
+	},
+	{
+	  "id": "honest_person",
+	  "title": "认真分享",
+	  "description": "没有硬装，主动承认不懂。热度不高，但看起来像个正常人，也没有被评论区围攻。",
+	  "approvals": "17 赞同",
+	  "favorites": "3 收藏",
+	  "comments": [
+		"终于看到正常人了。",
+		"虽然不刺激，但挺真诚。"
+	  ],
+	  "conditions": [
+		{"metric": "persona", "op": "<=", "value": 5},
+		{"metric": "credibility", "op": ">=", "value": 11}
+	  ]
+	}
+  ]
+}
