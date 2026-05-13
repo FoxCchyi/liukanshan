@@ -91,8 +91,8 @@ func _bind_hud_nodes() -> void:
 	if result_label == null:
 		result_label = get_node_or_null("HUDLayer/ResultPanel/Box/ResultLabel") as Label
 	_configure_result_label(result_label)
-	_configure_wrapping_label(result_description_label)
-	_configure_wrapping_label(result_comments_label)
+	_configure_wrapping_label(result_description_label, true)
+	_configure_wrapping_label(result_comments_label, false)
 
 	if title_label != null:
 		title_label.text = String(level.get("title", "小游戏"))
@@ -298,12 +298,14 @@ func _configure_result_label(label: Label) -> void:
 	label.add_theme_constant_override("line_spacing", 0)
 
 
-func _configure_wrapping_label(label: Label) -> void:
+func _configure_wrapping_label(label: Label, trim_overrun: bool) -> void:
 	if label == null:
 		return
 
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if trim_overrun else TextServer.OVERRUN_NO_TRIMMING
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 
 func _configure_result_button(button: Button) -> void:

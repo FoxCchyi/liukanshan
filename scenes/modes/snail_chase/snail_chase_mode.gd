@@ -11,8 +11,8 @@ const MAX_SPEED := 1080.0
 const SPEED_RAMP_TIME := 52.0
 const EARLY_MIN_OBSTACLE_GAP := 540.0
 const EARLY_MAX_OBSTACLE_GAP := 760.0
-const LATE_MIN_OBSTACLE_GAP := 880.0
-const LATE_MAX_OBSTACLE_GAP := 1040.0
+const LATE_MIN_OBSTACLE_GAP := 850.0
+const LATE_MAX_OBSTACLE_GAP := 900.0
 const GROUND_Y := 590.0
 const OBSTACLE_GROUND_Y := GROUND_Y + 78.0
 const CATCH_DISTANCE := 58.0
@@ -232,7 +232,7 @@ func _spawn_obstacles(delta: float, speed: float) -> void:
 	obstacle.color = Color(0.22, 0.16, 0.10)
 	obstacle.size = Vector2(
 		randf_range(42.0, 76.0),
-		randf_range(44.0 + difficulty * 14.0, 80.0 + difficulty * 32.0)
+		randf_range(44.0 + difficulty * 30.0, 80.0 + difficulty * 55.0)
 	)
 	obstacle.position = Vector2(1340.0, OBSTACLE_GROUND_Y - obstacle.size.y)
 	obstacle.mouse_filter = Control.MOUSE_FILTER_IGNORE
