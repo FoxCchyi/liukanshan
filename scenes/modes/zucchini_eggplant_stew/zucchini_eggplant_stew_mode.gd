@@ -12,6 +12,7 @@ const STEP_SCENES := [
 ]
 
 const SETTLEMENT_STEP_INDEX := 7
+const PLAYABLE_STEP_COUNT := SETTLEMENT_STEP_INDEX
 const SETTLEMENT_TEXT := "我的孩子不吃我做的饭，怎么办？"
 
 enum StepKind {
@@ -57,6 +58,12 @@ const SALT_HAND_DRAG_MIN_X := 540.0
 const SALT_HAND_DRAG_MAX_X := 840.0
 const SALT_POUR_LOCAL_POINT := Vector2(46, 303)
 const SALT_POUR_SUCCESS_PADDING := Vector2(90, 58)
+const WASH_STREAM_TOP := Vector2(623, 350)
+const WASH_STREAM_BOTTOM := Vector2(625, 621)
+const WASH_ZUCCHINI_CENTER := Vector2(650, 525)
+const WASH_EGGPLANT_CENTER := Vector2(630, 505)
+const WASH_BACKGROUND_SCALE_BOOST := 1.012
+const WASH_BACKGROUND_MAX_OFFSET := 12.0
 const CUT_STEP_ZONES := {
 	2: [
 		Vector2(0.18, 0.34),
@@ -74,6 +81,9 @@ var current_step := 0
 var wash_amount := 0.0
 var last_mouse_x := 0.0
 var washing := false
+var wash_activity := 0.0
+var wash_feedback_time := 0.0
+var wash_drag_offset := 0.0
 var cut_cursor := 0.0
 var cut_direction := 1.0
 var cut_slider_index := 0
@@ -106,6 +116,13 @@ var salt_hand: Sprite2D
 var salt_hand_origin := SALT_HAND_START_POSITION
 var salt_drag_offset := Vector2.ZERO
 var salt_hand_tween: Tween
+var wash_feedback_layer: Node2D
+var wash_stream_lines: Array[Line2D] = []
+var wash_droplets: Array[Line2D] = []
+var wash_glints: Array[Line2D] = []
+var wash_background: Sprite2D
+var wash_background_base_position := Vector2.ZERO
+var wash_background_base_scale := Vector2.ONE
 
 
 func _ready() -> void:
@@ -114,7 +131,7 @@ func _ready() -> void:
 
 func setup(config: Dictionary) -> void:
 	super(config)
-	target_score = 8
+	target_score = PLAYABLE_STEP_COUNT
 	completed_steps = 0
 	current_step = 0
 	score_changed.emit(score, target_score)
@@ -141,6 +158,9 @@ func _process(delta: float) -> void:
 			_update_progress(wait_amount)
 			if wait_amount >= 1.0:
 				_set_stew_ready()
+
+	if int(STEP_KINDS[current_step]) == StepKind.WASH:
+		_update_wash_feedback(delta)
 
 
 func _input(event: InputEvent) -> void:
@@ -319,12 +339,17 @@ func _build_scene() -> void:
 	salt_hand.visible = false
 	add_child(salt_hand)
 
+	_build_wash_feedback()
+
 
 func _show_step(step_index: int) -> void:
 	current_step = clampi(step_index, 0, STEP_SCENES.size() - 1)
 	_load_step_scene(current_step)
 
 	wash_amount = 0.0
+	wash_activity = 0.0
+	wash_feedback_time = 0.0
+	wash_drag_offset = 0.0
 	wait_amount = 0.0
 	stew_ready = false
 	cut_cursor = 0.0
@@ -347,6 +372,9 @@ func _show_step(step_index: int) -> void:
 	click_target.visible = kind == StepKind.CLICK
 	salt_target.visible = kind == StepKind.DRAG
 	salt_hand.visible = kind == StepKind.DRAG
+	if wash_feedback_layer != null:
+		wash_feedback_layer.visible = kind == StepKind.WASH
+	_prepare_wash_background(kind == StepKind.WASH)
 
 	if kind == StepKind.CLICK and click_target.get_parent() == self:
 		click_target.position = Vector2(560, 390) if current_step == BLEND_STEP_INDEX else Vector2(500, 390)
@@ -401,13 +429,177 @@ func _handle_wash_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and washing:
 		var motion := event as InputEventMouseMotion
 		var delta_x := absf(motion.position.x - last_mouse_x)
+		var signed_delta_x := motion.position.x - last_mouse_x
 		last_mouse_x = motion.position.x
 		if delta_x > 2.0:
 			wash_amount = minf(1.0, wash_amount + delta_x / 1250.0)
+			_pulse_wash_feedback(signed_delta_x, motion.position)
 			_update_progress(wash_amount)
 			if wash_amount >= 1.0:
 				washing = false
 				_complete_step()
+	elif event is InputEventScreenTouch:
+		var touch_event := event as InputEventScreenTouch
+		washing = touch_event.pressed
+		last_mouse_x = touch_event.position.x
+	elif event is InputEventScreenDrag and washing:
+		var drag_event := event as InputEventScreenDrag
+		var delta_x := absf(drag_event.position.x - last_mouse_x)
+		var signed_delta_x := drag_event.position.x - last_mouse_x
+		last_mouse_x = drag_event.position.x
+		if delta_x > 2.0:
+			wash_amount = minf(1.0, wash_amount + delta_x / 1250.0)
+			_pulse_wash_feedback(signed_delta_x, drag_event.position)
+			_update_progress(wash_amount)
+			if wash_amount >= 1.0:
+				washing = false
+				_complete_step()
+
+
+func _build_wash_feedback() -> void:
+	wash_feedback_layer = Node2D.new()
+	wash_feedback_layer.name = "WashFeedbackLayer"
+	wash_feedback_layer.z_index = 9
+	wash_feedback_layer.visible = false
+	add_child(wash_feedback_layer)
+
+	var stream_offsets := [-10.0, -3.0, 4.0, 11.0]
+	var stream_widths := [5.0, 10.0, 8.0, 4.0]
+	for index in range(stream_offsets.size()):
+		var line := Line2D.new()
+		line.name = "WashStream%d" % [index + 1]
+		line.width = stream_widths[index]
+		line.default_color = Color(0.58, 0.92, 1.0, 0.0)
+		line.joint_mode = Line2D.LINE_JOINT_ROUND
+		line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		line.end_cap_mode = Line2D.LINE_CAP_ROUND
+		line.add_point(WASH_STREAM_TOP + Vector2(stream_offsets[index], 0))
+		line.add_point(WASH_STREAM_BOTTOM + Vector2(stream_offsets[index] * 0.36, 0))
+		wash_feedback_layer.add_child(line)
+		wash_stream_lines.append(line)
+
+	for index in range(18):
+		var droplet := Line2D.new()
+		droplet.name = "WashDroplet%d" % [index + 1]
+		droplet.width = 3.0 + float(index % 3)
+		droplet.default_color = Color(0.55, 0.90, 1.0, 0.0)
+		droplet.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		droplet.end_cap_mode = Line2D.LINE_CAP_ROUND
+		var angle := -PI * 0.88 + float(index) / 17.0 * PI * 1.72
+		var radius := 58.0 + float((index * 19) % 42)
+		var base_position := WASH_ZUCCHINI_CENTER + Vector2(cos(angle) * radius, sin(angle) * radius * 0.44)
+		droplet.set_meta("base_position", base_position)
+		droplet.set_meta("phase", float(index) * 0.53)
+		droplet.add_point(Vector2.ZERO)
+		droplet.add_point(Vector2(0, -12))
+		wash_feedback_layer.add_child(droplet)
+		wash_droplets.append(droplet)
+
+	for index in range(7):
+		var glint := Line2D.new()
+		glint.name = "WashGlint%d" % [index + 1]
+		glint.width = 4.0
+		glint.default_color = Color(1.0, 1.0, 1.0, 0.0)
+		glint.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		glint.end_cap_mode = Line2D.LINE_CAP_ROUND
+		glint.add_point(Vector2.ZERO)
+		glint.add_point(Vector2(28, -8))
+		glint.set_meta("phase", float(index) * 0.71)
+		wash_feedback_layer.add_child(glint)
+		wash_glints.append(glint)
+
+
+func _prepare_wash_background(enabled: bool) -> void:
+	wash_background = null
+	if not enabled or current_step_scene == null:
+		return
+
+	wash_background = _find_descendant(current_step_scene, "Background") as Sprite2D
+	if wash_background == null:
+		return
+
+	var original_scale := wash_background.scale
+	var boosted_scale := original_scale * WASH_BACKGROUND_SCALE_BOOST
+	var extra_size := Vector2.ZERO
+	if wash_background.texture != null:
+		extra_size = wash_background.texture.get_size() * (boosted_scale - original_scale)
+	wash_background_base_position = wash_background.position - extra_size * 0.5
+	wash_background_base_scale = boosted_scale
+	wash_background.scale = wash_background_base_scale
+	wash_background.position = wash_background_base_position
+
+
+func _pulse_wash_feedback(signed_delta_x: float, pointer_position: Vector2) -> void:
+	wash_activity = minf(1.0, wash_activity + absf(signed_delta_x) / 46.0)
+	wash_drag_offset = clampf(wash_drag_offset + signed_delta_x * 0.09, -WASH_BACKGROUND_MAX_OFFSET, WASH_BACKGROUND_MAX_OFFSET)
+
+	var wash_center := _get_wash_center()
+	for index in range(wash_droplets.size()):
+		var droplet := wash_droplets[index]
+		var phase := float(droplet.get_meta("phase"))
+		var direction := signf(signed_delta_x)
+		if direction == 0.0:
+			direction = 1.0
+		var burst := Vector2(direction * (26.0 + float(index % 4) * 8.0), -18.0 - float(index % 5) * 4.0)
+		var base_position := wash_center + (Vector2(droplet.get_meta("base_position")) - WASH_ZUCCHINI_CENTER)
+		droplet.set_meta("burst_position", base_position + burst * (0.35 + 0.10 * sin(phase + wash_feedback_time)))
+
+	for glint in wash_glints:
+		var local_pointer := pointer_position - wash_center
+		local_pointer.x = clampf(local_pointer.x, -150.0, 150.0)
+		local_pointer.y = clampf(local_pointer.y, -52.0, 54.0)
+		glint.set_meta("pointer_offset", local_pointer * 0.24)
+
+
+func _update_wash_feedback(delta: float) -> void:
+	wash_feedback_time += delta
+	wash_activity = maxf(0.0, wash_activity - delta * 1.45)
+	wash_drag_offset = lerpf(wash_drag_offset, 0.0, minf(1.0, delta * 5.8))
+
+	if wash_background != null:
+		wash_background.position = wash_background_base_position + Vector2(wash_drag_offset, 0)
+		wash_background.scale = wash_background_base_scale
+
+	if wash_feedback_layer == null:
+		return
+
+	var wash_center := _get_wash_center()
+	var idle_alpha := 0.26
+	var active_alpha := idle_alpha + wash_activity * 0.54
+	for index in range(wash_stream_lines.size()):
+		var line := wash_stream_lines[index]
+		var sway := sin(wash_feedback_time * (7.4 + float(index) * 0.6) + float(index)) * (1.0 + wash_activity * 3.5)
+		line.set_point_position(0, WASH_STREAM_TOP + Vector2(sway + float(index - 1) * 4.0, 0))
+		line.set_point_position(1, WASH_STREAM_BOTTOM + Vector2(sway * 0.38 + wash_drag_offset * 0.15, 0))
+		line.default_color = Color(0.54, 0.91, 1.0, clampf(active_alpha - float(index) * 0.06, 0.0, 0.82))
+
+	for index in range(wash_droplets.size()):
+		var droplet := wash_droplets[index]
+		var phase := float(droplet.get_meta("phase"))
+		var local_base := Vector2(droplet.get_meta("base_position")) - WASH_ZUCCHINI_CENTER
+		var base_position := wash_center + local_base
+		var burst_position := Vector2(droplet.get_meta("burst_position", base_position))
+		var wave := Vector2(sin(wash_feedback_time * 4.6 + phase) * 9.0, cos(wash_feedback_time * 3.2 + phase) * 6.0)
+		var origin := base_position.lerp(burst_position, wash_activity) + wave
+		var length := 8.0 + wash_activity * 16.0 + float(index % 4) * 2.0
+		droplet.set_point_position(0, origin)
+		droplet.set_point_position(1, origin + Vector2(wash_drag_offset * 0.22, -length))
+		droplet.default_color = Color(0.55, 0.92, 1.0, clampf(0.10 + wash_activity * 0.64, 0.0, 0.76))
+
+	for index in range(wash_glints.size()):
+		var glint := wash_glints[index]
+		var phase := float(glint.get_meta("phase"))
+		var sweep := fmod(wash_feedback_time * 72.0 + phase * 96.0, 270.0) - 135.0
+		var pointer_offset := Vector2(glint.get_meta("pointer_offset", Vector2.ZERO))
+		var origin := wash_center + Vector2(sweep, -32.0 + sin(phase) * 44.0) + pointer_offset + Vector2(wash_drag_offset * 0.35, 0)
+		var glint_length := 22.0 + wash_activity * 18.0
+		glint.set_point_position(0, origin)
+		glint.set_point_position(1, origin + Vector2(glint_length, -7.0))
+		glint.default_color = Color(1.0, 1.0, 1.0, clampf(wash_activity * 0.50 + 0.08 * sin(wash_feedback_time * 5.0 + phase), 0.0, 0.56))
+
+
+func _get_wash_center() -> Vector2:
+	return WASH_EGGPLANT_CENTER if current_step == 1 else WASH_ZUCCHINI_CENTER
 
 
 func _handle_drag_input(event: InputEvent) -> void:

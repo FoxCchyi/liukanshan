@@ -28,7 +28,12 @@ var result_credibility_label: Label
 var result_risk_label: Label
 var result_fame_label: Label
 var result_label: Label
+var result_detail_label: Label
 var result_star_row: HBoxContainer
+var result_reveal_tween: Tween
+var collection_unlock_toast: PanelContainer
+var collection_unlock_label: Label
+var collection_unlock_tween: Tween
 
 
 func _ready() -> void:
@@ -86,6 +91,7 @@ func _bind_hud_nodes() -> void:
 	result_fame_label = get_node_or_null("HUDLayer/ResultPanel/MetricGrid/FameBox/ValueLabel") as Label
 	result_star_row = get_node_or_null("HUDLayer/ResultPanel/StarRow") as HBoxContainer
 	result_label = get_node_or_null("HUDLayer/ResultPanel/ResultLabel") as Label
+	result_detail_label = get_node_or_null("HUDLayer/ResultPanel/ResultDetailLabel") as Label
 	if result_label == null:
 		result_label = get_node_or_null("HUDLayer/ResultPanel/Content/Box/ResultLabel") as Label
 	if result_label == null:
@@ -96,6 +102,8 @@ func _bind_hud_nodes() -> void:
 
 	if title_label != null:
 		title_label.text = String(level.get("title", "小游戏"))
+	if score_label != null and level_id == "cola_survivor":
+		score_label.visible = false
 
 	var back_button := get_node_or_null("HUDLayer/HUD/BackButton") as Button
 	if back_button != null:
@@ -124,6 +132,10 @@ func _bind_hud_nodes() -> void:
 	if restart_button != null:
 		_setup_result_button_hover(restart_button)
 		restart_button.pressed.connect(_restart_level)
+
+	var canvas := get_node_or_null("HUDLayer") as CanvasLayer
+	if canvas != null:
+		_setup_collection_unlock_toast(canvas)
 
 
 func _build_hud() -> void:
@@ -184,6 +196,7 @@ func _build_hud() -> void:
 	result_panel.custom_minimum_size = Vector2(760, 520)
 	result_panel.position = Vector2(-380, -260)
 	canvas.add_child(result_panel)
+	_setup_collection_unlock_toast(canvas)
 
 	var box := VBoxContainer.new()
 	box.name = "Box"
@@ -241,6 +254,13 @@ func _instantiate_mode() -> MiniGameMode:
 
 func _on_score_changed(score: int, target_score: int) -> void:
 	if score_label == null:
+		return
+	if level_id == "cola_survivor":
+		score_label.visible = false
+		return
+	if level_id == "platform_jump":
+		score_label.visible = true
+		score_label.text = "已摘星星 %d 颗" % score
 		return
 
 	score_label.text = "得分 %d/%d" % [score, target_score]
@@ -308,6 +328,54 @@ func _configure_wrapping_label(label: Label, trim_overrun: bool) -> void:
 	label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 
+func _configure_snail_result_layout() -> void:
+	if level_id != "snail_chase" or result_label == null:
+		return
+
+	result_label.offset_top = 210.0
+	result_label.offset_bottom = 280.0
+	result_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	result_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	result_label.add_theme_constant_override("line_spacing", 0)
+	if result_star_row != null:
+		result_star_row.offset_top = 304.0
+		result_star_row.offset_bottom = 396.0
+
+
+func _configure_platform_jump_result_layout() -> void:
+	if level_id != "platform_jump" or result_label == null:
+		return
+
+	result_label.offset_top = 218.0
+	result_label.offset_bottom = 282.0
+	result_label.add_theme_color_override("font_color", Color(0.14, 0.22, 0.48))
+	result_label.add_theme_color_override("font_shadow_color", Color(1.0, 1.0, 1.0, 0.86))
+	result_label.add_theme_constant_override("shadow_offset_x", 1)
+	result_label.add_theme_constant_override("shadow_offset_y", 1)
+	if result_detail_label != null:
+		result_detail_label.visible = true
+		result_detail_label.offset_top = 288.0
+		result_detail_label.offset_bottom = 326.0
+	if result_star_row != null:
+		result_star_row.offset_top = 340.0
+		result_star_row.offset_bottom = 432.0
+
+
+func _populate_platform_jump_result_detail(result: Dictionary) -> void:
+	if result_detail_label == null:
+		return
+
+	if level_id != "platform_jump":
+		result_detail_label.visible = false
+		result_detail_label.text = ""
+		return
+
+	var collected_count := int(result.get("collected_stars", 0))
+	var seconds_left := ceili(maxf(0.0, float(result.get("time_left", 0.0))))
+	result_detail_label.visible = true
+	result_detail_label.text = "已摘取星星%d颗，剩余时间%d秒" % [collected_count, seconds_left]
+
+
 func _configure_result_button(button: Button) -> void:
 	if button == null:
 		return
@@ -365,25 +433,149 @@ func _animate_back_button(button: Button, is_hovered: bool) -> void:
 
 
 func _on_mode_finished(result: Dictionary) -> void:
-	GameState.complete_selected_level(result)
+	GameState.complete_level(level, result)
+	var unlocked_card := GameState.get_last_unlocked_collection_card()
 	_update_result_background(result)
 	if result.get("suppress_result_panel", false):
 		if result_panel != null:
 			result_panel.visible = false
 		_configure_settlement_hud()
+		_show_collection_unlock_toast(unlocked_card)
 		return
 	if result_panel != null:
-		result_panel.visible = true
+		_prepare_result_panel_reveal()
 	if level_id == "airport_arrival_quiz":
 		_populate_airport_result_panel(result)
+		_play_result_panel_reveal()
+		_show_collection_unlock_toast(unlocked_card)
 		return
 	if result_title_label != null:
 		result_title_label.text = "挑战成功" if result.get("success", false) else "挑战失败"
 	if result_label != null:
+		_configure_snail_result_layout()
+		_configure_platform_jump_result_layout()
 		var display_text := _format_result_text(String(result.get("report_text", "成功" if result.get("success", false) else "失败")))
 		result_label.text = display_text
 		result_label.add_theme_font_size_override("font_size", _get_result_font_size(display_text))
+	_populate_platform_jump_result_detail(result)
 	_update_result_stars(result)
+	_play_result_panel_reveal()
+	_show_collection_unlock_toast(unlocked_card)
+
+
+func _prepare_result_panel_reveal() -> void:
+	if result_panel == null:
+		return
+	if result_reveal_tween != null:
+		result_reveal_tween.kill()
+
+	result_panel.visible = true
+	result_panel.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	result_panel.scale = Vector2(0.965, 0.965)
+	result_panel.position.y += 18.0
+	result_panel.pivot_offset = result_panel.size * 0.5 if result_panel.size.length_squared() > 0.0 else result_panel.custom_minimum_size * 0.5
+
+
+func _play_result_panel_reveal() -> void:
+	if result_panel == null:
+		return
+
+	var target_position := result_panel.position - Vector2(0.0, 18.0)
+	result_reveal_tween = result_panel.create_tween()
+	result_reveal_tween.set_parallel(true)
+	result_reveal_tween.set_trans(Tween.TRANS_CUBIC)
+	result_reveal_tween.set_ease(Tween.EASE_OUT)
+	result_reveal_tween.tween_property(result_panel, "modulate", Color.WHITE, 0.34)
+	result_reveal_tween.tween_property(result_panel, "position", target_position, 0.42)
+	result_reveal_tween.tween_property(result_panel, "scale", Vector2.ONE, 0.42)
+
+
+func _setup_collection_unlock_toast(canvas: CanvasLayer) -> void:
+	if collection_unlock_toast != null:
+		return
+
+	collection_unlock_toast = PanelContainer.new()
+	collection_unlock_toast.name = "CollectionUnlockToast"
+	collection_unlock_toast.visible = false
+	collection_unlock_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	collection_unlock_toast.anchor_left = 0.5
+	collection_unlock_toast.anchor_right = 0.5
+	collection_unlock_toast.offset_left = -330.0
+	collection_unlock_toast.offset_top = 92.0
+	collection_unlock_toast.offset_right = 330.0
+	collection_unlock_toast.offset_bottom = 154.0
+	collection_unlock_toast.custom_minimum_size = Vector2(660.0, 62.0)
+	collection_unlock_toast.z_index = 80
+
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(1.0, 0.82, 0.28, 0.94)
+	panel_style.border_color = Color(0.42, 0.22, 0.05, 0.92)
+	panel_style.border_width_left = 3
+	panel_style.border_width_top = 3
+	panel_style.border_width_right = 3
+	panel_style.border_width_bottom = 3
+	panel_style.corner_radius_top_left = 8
+	panel_style.corner_radius_top_right = 8
+	panel_style.corner_radius_bottom_left = 8
+	panel_style.corner_radius_bottom_right = 8
+	panel_style.shadow_color = Color(0.16, 0.09, 0.03, 0.26)
+	panel_style.shadow_size = 10
+	panel_style.content_margin_left = 22
+	panel_style.content_margin_top = 8
+	panel_style.content_margin_right = 22
+	panel_style.content_margin_bottom = 8
+	collection_unlock_toast.add_theme_stylebox_override("panel", panel_style)
+
+	collection_unlock_label = Label.new()
+	collection_unlock_label.name = "Label"
+	collection_unlock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	collection_unlock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	collection_unlock_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	collection_unlock_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	collection_unlock_label.add_theme_font_size_override("font_size", 28)
+	collection_unlock_label.add_theme_color_override("font_color", Color(0.22, 0.10, 0.03, 1.0))
+	collection_unlock_label.add_theme_color_override("font_shadow_color", Color(1.0, 0.96, 0.72, 0.9))
+	collection_unlock_label.add_theme_constant_override("shadow_offset_x", 1)
+	collection_unlock_label.add_theme_constant_override("shadow_offset_y", 2)
+	collection_unlock_toast.add_child(collection_unlock_label)
+	canvas.add_child(collection_unlock_toast)
+
+
+func _show_collection_unlock_toast(card: Dictionary) -> void:
+	if card.is_empty():
+		return
+
+	var canvas := get_node_or_null("HUDLayer") as CanvasLayer
+	if canvas != null:
+		_setup_collection_unlock_toast(canvas)
+	if collection_unlock_toast == null or collection_unlock_label == null:
+		return
+
+	if collection_unlock_tween != null:
+		collection_unlock_tween.kill()
+
+	var title := String(card.get("title", ""))
+	collection_unlock_label.text = "收藏卡片「%s」已解锁" % title
+	collection_unlock_toast.visible = true
+	collection_unlock_toast.modulate = Color(1, 1, 1, 0)
+	collection_unlock_toast.scale = Vector2(0.94, 0.94)
+	collection_unlock_toast.position.y = 116.0
+	collection_unlock_toast.pivot_offset = collection_unlock_toast.size * 0.5
+
+	collection_unlock_tween = collection_unlock_toast.create_tween()
+	collection_unlock_tween.set_parallel(false)
+	collection_unlock_tween.set_trans(Tween.TRANS_CUBIC)
+	collection_unlock_tween.set_ease(Tween.EASE_OUT)
+	collection_unlock_tween.tween_interval(0.22)
+	collection_unlock_tween.set_parallel(true)
+	collection_unlock_tween.tween_property(collection_unlock_toast, "modulate", Color.WHITE, 0.28)
+	collection_unlock_tween.tween_property(collection_unlock_toast, "scale", Vector2.ONE, 0.34)
+	collection_unlock_tween.tween_property(collection_unlock_toast, "position:y", 92.0, 0.34)
+	collection_unlock_tween.set_parallel(false)
+	collection_unlock_tween.tween_interval(0.8)
+	collection_unlock_tween.tween_property(collection_unlock_toast, "position:y", 72.0, 0.32)
+	collection_unlock_tween.parallel().tween_property(collection_unlock_toast, "modulate", Color(1, 1, 1, 0), 0.32)
+	collection_unlock_tween.tween_callback(Callable(collection_unlock_toast, "hide"))
 
 
 func _configure_settlement_hud() -> void:
@@ -506,6 +698,29 @@ func _update_result_stars(result: Dictionary) -> void:
 
 
 func _get_result_star_count(result: Dictionary) -> int:
+	if level_id == "cola_survivor":
+		var survival_seconds := int(result.get("survival_seconds", result.get("score", 0)))
+		if survival_seconds >= 60:
+			return 3
+		if survival_seconds >= 40:
+			return 2
+		if survival_seconds >= 20:
+			return 1
+		return 0
+
+	if level_id == "snail_chase":
+		var score := int(result.get("score", 0))
+		var star_count := 0
+		if score >= 100:
+			star_count = 3
+		elif score >= 67:
+			star_count = 2
+		elif score > 0:
+			star_count = 1
+		if result.get("success", false):
+			return maxi(1, star_count)
+		return mini(star_count, 2)
+
 	if result.get("success", false):
 		return 3
 

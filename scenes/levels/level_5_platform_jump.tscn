@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/level_host/level_host.gd" id="1_host"]
+[ext_resource type="PackedScene" path="res://scenes/modes/platform_jump/platform_jump_mode.tscn" id="2_mode"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/back_button.png" id="3_back"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_5_result_panel.tscn" id="4_result_panel"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
+
+[node name="Level5PlatformJump" type="Node"]
+script = ExtResource("1_host")
+level_id = "platform_jump"
+
+[node name="Mode" parent="." instance=ExtResource("2_mode")]
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUD" type="HBoxContainer" parent="HUDLayer"]
+custom_minimum_size = Vector2(0, 42)
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="HUDLayer/HUD"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "第五关: 追逐星光"
+
+[node name="ScoreLabel" type="Label" parent="HUDLayer/HUD"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "得分 100/100"
+
+[node name="TimeLabel" type="Label" parent="HUDLayer/HUD"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "时间 60"
+
+[node name="LivesContainer" type="HBoxContainer" parent="HUDLayer/HUD"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BackButton" type="Button" parent="HUDLayer/HUD"]
+custom_minimum_size = Vector2(96, 46)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
+icon = ExtResource("3_back")
+expand_icon = true
+
+[node name="ResultPanel" parent="HUDLayer" instance=ExtResource("4_result_panel")]
+visible = false

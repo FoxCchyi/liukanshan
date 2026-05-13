@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c18qcqf276o61"]
 
-[ext_resource type="Texture2D" uid="uid://fnghd6wte8ee" path="res://assets/art/ui/level_select_background.png" id="1_level_select"]
+[ext_resource type="Texture2D" uid="uid://dma1oo5mybe8s" path="res://assets/art/ui/level_select_background_no_liukanshan.png" id="1_level_select"]
 [ext_resource type="Texture2D" uid="uid://dit3i7ea7tw28" path="res://assets/art/ui/back_button.png" id="2_back_button"]
 [ext_resource type="Texture2D" uid="uid://cva4u3spogxlt" path="res://assets/art/ui/lock_icon.svg" id="3_lock_icon"]
+[ext_resource type="Texture2D" uid="uid://cnqkxaywc7r23" path="res://assets/art/ui/level_select_liukanshan_marker.png" id="4_marker"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
 
@@ -108,10 +109,10 @@ anchor_left = 0.5
 anchor_top = 0.55
 anchor_right = 0.5
 anchor_bottom = 0.55
-offset_left = -308.0
-offset_top = -97.0
-offset_right = -186.0
-offset_bottom = 25.0
+offset_left = -306.0
+offset_top = -101.0
+offset_right = -184.0
+offset_bottom = 21.0
 
 [node name="Button" type="Button" parent="LevelLayer/LevelSlot2" unique_id=916384072]
 custom_minimum_size = Vector2(122, 122)
@@ -138,9 +139,9 @@ anchor_top = 0.55
 anchor_right = 0.5
 anchor_bottom = 0.55
 offset_left = -62.0
-offset_top = -98.0
+offset_top = -104.0
 offset_right = 60.0
-offset_bottom = 24.0
+offset_bottom = 18.0
 
 [node name="Button" type="Button" parent="LevelLayer/LevelSlot3" unique_id=748250119]
 custom_minimum_size = Vector2(122, 122)
@@ -253,6 +254,36 @@ mouse_filter = 2
 texture = ExtResource("3_lock_icon")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="PlayerMarker" type="TextureRect" parent="LevelLayer" unique_id=699258524]
+custom_minimum_size = Vector2(96, 113)
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 113.0
+mouse_filter = 2
+texture = ExtResource("4_marker")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CollectionLabel" type="Label" parent="." unique_id=147791398]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -116.0
+offset_right = -28.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.14, 0.12, 0.09, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.96, 0.82, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "已解锁卡片0/5"
+horizontal_alignment = 1
 
 [node name="ResultLabel" type="Label" parent="." unique_id=387765560]
 layout_mode = 1

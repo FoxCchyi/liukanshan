@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://dkl1jxph3fogv"]
+
+[ext_resource type="Texture2D" uid="uid://b86cwbop8bcky" path="res://assets/art/ui/level_5_result_panel_fullscreen.png" id="1_result_bg"]
+[ext_resource type="Texture2D" uid="uid://bf3restart1ui" path="res://assets/art/ui/restart_icon.png" id="2_restart_icon"]
+[ext_resource type="Texture2D" uid="uid://bsa27nni1x0hv" path="res://assets/art/ui/level_select_icon.png" id="3_level_select_icon"]
+
+[node name="ResultPanel" type="Control" unique_id=353254463]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="PanelImage" type="TextureRect" parent="." unique_id=820121659]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_result_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1684539548]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 145.0
+offset_right = 290.0
+offset_bottom = 217.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.43, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.07, 0.24, 0.95)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 46
+text = "星光结算"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="." unique_id=1805723809]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -367.0
+offset_top = 285.0
+offset_right = 333.0
+offset_bottom = 345.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.14, 0.22, 0.48, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.86)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 25
+text = "结算"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ResultDetailLabel" type="Label" parent="." unique_id=1017147808]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -349.0
+offset_top = 233.0
+offset_right = 351.0
+offset_bottom = 271.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.14, 0.22, 0.48, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.86)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 22
+text = "已摘取星星0颗，剩余时间0秒"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StarRow" type="HBoxContainer" parent="." unique_id=908701216]
+custom_minimum_size = Vector2(360, 92)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 340.0
+offset_right = 180.0
+offset_bottom = 432.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Star1" type="Label" parent="StarRow" unique_id=1172519247]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.16, 1)
+theme_override_colors/font_shadow_color = Color(0.45, 0.22, 0.05, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 74
+text = "★"
+horizontal_alignment = 1
+
+[node name="Star2" type="Label" parent="StarRow" unique_id=1320632305]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.16, 1)
+theme_override_colors/font_shadow_color = Color(0.45, 0.22, 0.05, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 74
+text = "★"
+horizontal_alignment = 1
+
+[node name="Star3" type="Label" parent="StarRow" unique_id=980909807]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.16, 1)
+theme_override_colors/font_shadow_color = Color(0.45, 0.22, 0.05, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 74
+text = "★"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="." unique_id=1298357515]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -139.0
+offset_top = 110.0
+offset_right = -35.0
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "重开"
+texture_normal = ExtResource("2_restart_icon")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=1130917766]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 28.0
+offset_top = 110.0
+offset_right = 132.0
+offset_bottom = 214.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "返回关卡选择"
+texture_normal = ExtResource("3_level_select_icon")
+ignore_texture_size = true
+stretch_mode = 5

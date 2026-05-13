@@ -9,10 +9,14 @@ const JUMP_FORCE := -720.0
 const BASE_SPEED := 430.0
 const MAX_SPEED := 1080.0
 const SPEED_RAMP_TIME := 52.0
+const LATE_PRESSURE_START_TIME := 45.0
+const LATE_PRESSURE_RAMP_TIME := 15.0
+const LATE_SPEED_BONUS := 145.0
+const LATE_OBSTACLE_HEIGHT_BONUS := 18.0
 const EARLY_MIN_OBSTACLE_GAP := 540.0
 const EARLY_MAX_OBSTACLE_GAP := 760.0
-const LATE_MIN_OBSTACLE_GAP := 850.0
-const LATE_MAX_OBSTACLE_GAP := 900.0
+const LATE_MIN_OBSTACLE_GAP := 650.0
+const LATE_MAX_OBSTACLE_GAP := 760.0
 const GROUND_Y := 590.0
 const OBSTACLE_GROUND_Y := GROUND_Y + 78.0
 const CATCH_DISTANCE := 58.0
@@ -27,6 +31,7 @@ const SNAIL_OBSTACLE_PRESSURE_X := 105.0
 const SNAIL_MAX_PRESSURE_X := 250.0
 const SNAIL_CHASE_RATE := 1.65
 const SNAIL_SLOWDOWN_CHASE_RATE := 3.8
+const STAR_TARGET_SCORE := 100
 
 var background_a: Sprite2D
 var background_b: Sprite2D
@@ -46,6 +51,10 @@ var hurt_timer := 0.0
 var slowdown_timer := 0.0
 var snail_pressure_x := 0.0
 var hint_label: Label
+var survival_seconds := 0
+var cleared_obstacles := 0
+var obstacle_hits := 0
+var caught_count := 0
 
 
 func _ready() -> void:
@@ -58,16 +67,28 @@ func _ready() -> void:
 		_build_scene()
 
 
+func setup(config: Dictionary) -> void:
+	super(config)
+	target_score = STAR_TARGET_SCORE
+	score = 0
+	survival_seconds = 0
+	cleared_obstacles = 0
+	obstacle_hits = 0
+	caught_count = 0
+	score_changed.emit(score, target_score)
+
+
 func _process(delta: float) -> void:
 	if not running:
 		return
 
 	elapsed_run_time += delta
+	time_left = maxf(0.0, time_left - delta)
+	time_changed.emit(time_left)
 	_set_score_from_time()
-	if not running:
+	if time_left <= 0.0:
+		finish(true)
 		return
-
-	super(delta)
 	if not running:
 		return
 
@@ -223,19 +244,25 @@ func _spawn_obstacles(delta: float, speed: float) -> void:
 		return
 
 	var difficulty := _get_difficulty()
+	var late_pressure := _get_late_pressure()
 	var obstacle_gap := randf_range(
 		lerpf(EARLY_MIN_OBSTACLE_GAP, LATE_MIN_OBSTACLE_GAP, difficulty),
 		lerpf(EARLY_MAX_OBSTACLE_GAP, LATE_MAX_OBSTACLE_GAP, difficulty)
 	)
+	obstacle_gap -= late_pressure * 55.0
 	obstacle_timer = obstacle_gap / speed
 	var obstacle := ColorRect.new()
 	obstacle.color = Color(0.22, 0.16, 0.10)
 	obstacle.size = Vector2(
-		randf_range(42.0, 76.0),
-		randf_range(44.0 + difficulty * 30.0, 80.0 + difficulty * 55.0)
+		randf_range(42.0 + late_pressure * 4.0, 76.0 + late_pressure * 8.0),
+		randf_range(
+			44.0 + difficulty * 30.0,
+			80.0 + difficulty * 55.0 + late_pressure * LATE_OBSTACLE_HEIGHT_BONUS
+		)
 	)
 	obstacle.position = Vector2(1340.0, OBSTACLE_GROUND_Y - obstacle.size.y)
 	obstacle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	obstacle.set_meta("cleared", false)
 	obstacles.append(obstacle)
 	add_child(obstacle)
 
@@ -247,10 +274,17 @@ func _update_obstacles(delta: float, speed: float) -> void:
 		obstacle.position.x -= speed * delta
 
 		if Rect2(obstacle.position, obstacle.size).intersects(player_rect):
+			obstacle_hits += 1
+			_set_score_from_time()
 			_apply_slowdown()
 			obstacles.remove_at(i)
 			obstacle.queue_free()
 			return
+
+		if not bool(obstacle.get_meta("cleared", false)) and obstacle.position.x + obstacle.size.x < player_rect.position.x:
+			obstacle.set_meta("cleared", true)
+			cleared_obstacles += 1
+			_set_score_from_time()
 
 		if obstacle.position.x < -100.0:
 			obstacles.remove_at(i)
@@ -266,19 +300,30 @@ func _get_player_collision_rect() -> Rect2:
 
 
 func _set_score_from_time() -> void:
-	var new_score := mini(int(elapsed_run_time), target_score)
+	var survival_time := float(level_config.get("time_limit", target_score)) - time_left
+	survival_seconds = clampi(floori(survival_time), 0, int(level_config.get("time_limit", target_score)))
+	_set_score(_calculate_final_score())
+
+
+func _calculate_final_score() -> int:
+	var life_score := lives * 10
+	var operation_score := cleared_obstacles * 2
+	var penalty := caught_count * 8 + obstacle_hits * 3
+	return maxi(0, survival_seconds + life_score + operation_score - penalty)
+
+
+func _set_score(new_score: int) -> void:
 	if new_score == score:
 		return
 
 	score = new_score
 	score_changed.emit(score, target_score)
-	if score >= target_score:
-		finish(true)
 
 
 func _get_current_speed() -> float:
 	var difficulty := _get_difficulty()
 	var speed := lerpf(BASE_SPEED, MAX_SPEED, difficulty)
+	speed += _get_late_pressure() * LATE_SPEED_BONUS
 	if slowdown_timer > 0.0:
 		speed *= SLOWDOWN_MULTIPLIER
 	return speed
@@ -287,6 +332,11 @@ func _get_current_speed() -> float:
 func _get_difficulty() -> float:
 	var time_pressure := clampf(elapsed_run_time / SPEED_RAMP_TIME, 0.0, 1.0)
 	return pow(time_pressure, 1.35)
+
+
+func _get_late_pressure() -> float:
+	var pressure := clampf((elapsed_run_time - LATE_PRESSURE_START_TIME) / LATE_PRESSURE_RAMP_TIME, 0.0, 1.0)
+	return pressure * pressure * (3.0 - 2.0 * pressure)
 
 
 func _apply_slowdown() -> void:
@@ -301,6 +351,8 @@ func _take_snail_hit() -> void:
 	if hurt_timer > 0.0 or not running:
 		return
 
+	caught_count += 1
+	_set_score_from_time()
 	lose_life()
 	if not running:
 		return
@@ -336,3 +388,27 @@ func _update_slowdown(delta: float) -> void:
 		return
 
 	slowdown_timer = maxf(0.0, slowdown_timer - delta)
+
+
+func finish(success: bool) -> void:
+	if not running:
+		return
+
+	_set_score_from_time()
+	running = false
+	finished.emit({
+		"success": success,
+		"score": score,
+		"target_score": STAR_TARGET_SCORE,
+		"time_left": time_left,
+		"lives": lives,
+		"max_lives": max_lives,
+		"survival_score": survival_seconds,
+		"life_score": lives * 10,
+		"operation_score": cleared_obstacles * 2,
+		"penalty_score": caught_count * 8 + obstacle_hits * 3,
+		"cleared_obstacles": cleared_obstacles,
+		"caught_count": caught_count,
+		"obstacle_hits": obstacle_hits,
+		"report_text": "分数 %d" % score
+	})
